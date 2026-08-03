@@ -3,14 +3,13 @@ import json
 from cards.cards_manager import CardsManager
 from heroes.heroes_manager import HeroesManager
 
-cards = CardsManager()
-heroes = HeroesManager()
-
 
 def export_summary(path):
+    cards = CardsManager()
+    heroes = HeroesManager(cards)
     summary = {
         "total_cards": cards.total_cards(),
-        "heroes": len(heroes.unique_heroes()),
+        "heroes": heroes.unique_heroes(),
     }
 
     with open(path, "w", encoding="utf-8") as f:

@@ -1,4 +1,59 @@
 {
-  "total_cards": 13,
-  "heroes": 2
+  "total_cards": 38,
+  "heroes": [
+    {
+      "name_en": "Spider-Man"
+    },
+    {
+      "name_en": "King Arthur"
+    },
+    {
+      "name_en": "Alice"
+    },
+    {
+      "name_en": "Sinbad"
+    },
+    {
+      "name_en": "Medusa"
+    },
+    {
+      "name_en": "Robin Hood"
+    },
+    {
+      "name_en": "Bigfoot"
+    },
+    {
+      "name_en": "Sun Wukong"
+    },
+    {
+      "name_en": "Yennenga"
+    },
+    {
+      "name_en": "Achilles"
+    },
+    {
+      "name_en": "Bloody Mary"
+    },
+    {
+      "name_en": "Little Red Riding Hood"
+    },
+    {
+      "name_en": "Beowulf"
+    },
+    {
+      "name_en": "Dracula"
+    },
+    {
+      "name_en": "Invisible Man"
+    },
+    {
+      "name_en": "Jekyll & Hyde"
+    },
+    {
+      "name_en": "Sherlock Holmes"
+    },
+    {
+      "name_en": "Bruce Lee"
+    }
+  ]
 }

@@ -1,12 +1,8 @@
 from cards.cards_manager import CardsManager
-from exports import exporter
 from heroes.heroes_manager import HeroesManager
-from path import REPORT_FILE
 
 cards = CardsManager()
-heroes = HeroesManager()
-heroes.hero_statistics()
+heroes = HeroesManager(cards)
 
-exporter.export_summary(REPORT_FILE)
-
-# print(heroes.hero_statistics())
+print(heroes.unique_heroes())
+# exporter.export_summary(REPORT_FILE)

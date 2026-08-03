@@ -1,0 +1,24 @@
+Створити гілку
+
+git checkout -b sql-migration
+
+Подивитися гілки
+
+git branch
+
+Перейти
+
+git checkout main
+
+Завантажити гілку
+
+git push origin sql-migration
+
+Злити зміни
+
+git merge sql-migration
+
+git branch        # всі локальні гілки
+git branch -a     # всі гілки (локальні + віддалені)
+git status        # поточна гілка і стан файлів
+git switch назва_гілки # поміняти

@@ -1,48 +1,17 @@
-import json
-
-from path import CARDS_FILE
+from scripts.import_json import cursor, db
 
 
 class CardsManager:
-    def __init__(self, file_path=CARDS_FILE):
-        self.FILE = file_path
-        self.cards = self._load()
+    def __init__(self):
+        pass
 
-    def _load(self, default=None):
-        if default is None:
-            default = []
-        try:
-            with open(self.FILE, encoding="utf-8") as f:
-                return json.load(f)
-        except FileNotFoundError:
-            return default
-        except json.JSONDecodeError:
-            return default
+    def _load(self):
+        cursor.execute("SELECT * FROM cards")
+        return cursor.fetchall()
 
     def load_by_hero(self, hero_id):
-        if hero_id <= 0:
-            raise ValueError("Id can not be negative.")
-
-        cards_by_hero = [card for card in self.cards if card["hero_id"] == hero_id]
-
-        if not cards_by_hero:
-            raise EOFError("There is no hero with such id")
-
-        return cards_by_hero
-
-    def _save(self):
-        try:
-            with open(self.FILE, "w", encoding="utf-8") as f:
-                json.dump(self.cards, f, indent=2, ensure_ascii=False)
-
-        except FileExistsError:
-            raise FileExistsError("This file does not exist!")
-        except OSError as e:
-            raise OSError(f"Cannot save the file: {e}")
-
-    def _next_id(self):
-        new_id = max((c_id.get("id") for c_id in self.cards), default=0) + 1
-        return new_id
+        cursor.execute("SELECT * FROM cards WHERE cards.hero_id = %s", (hero_id,))
+        return cursor.fetchall
 
     def add_card(
         self,
@@ -72,111 +41,125 @@ class CardsManager:
         if text_en is None:
             raise TypeError("Hero text description can not be empty.")
 
-        new_card = {
-            "hero_id": hero_id,
-            "name_en": name_en,
-            "name_ua": name_ua,
-            "type": type_card,
-            "type_ua": type_ua,
-            "value": value,
-            "boost": boost,
-            "qty": qty,
-            "text_en": text_en,
-            "text_ua": text_ua,
-        }
-        if not new_card:
-            raise EOFError("Can not create the card.")
+        cursor.execute(
+            """
+            INSERT INTO cards(id, hero_id, name_en, name_ua,
+                                   type, type_ua, 
+                                   value, boost,
+                                    qty, text_en, text_ua)
+                    VALUES(%s, %s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (
+                self,
+                hero_id,
+                name_en,
+                type_card,
+                value,
+                boost,
+                qty,
+                text_en,
+                text_ua,
+                name_ua,
+                type_ua,
+            ),
+        )
 
-        self.cards.append(new_card)
-        self._save()
-        return True
+        db.commit()
 
     def delete_card(self, card_id):
         if card_id <= 0:
             raise ValueError("Card can not be zero or below")
 
-        filtered_cards = [cards for cards in self.cards if cards["id"] != card_id]
-        if len(filtered_cards) == len(self.cards):
+        cursor.execute("DELETE FROM cards WHERE cards.id = %s", (card_id))
+        if cursor.rowcount == 0:
             raise ValueError("No cards with such id")
 
-        self.cards = filtered_cards
-        self._save()
+        db.commit()
 
-    def update_card(self, card_id, **kwargs):
-        card = next((c for c in self.cards if c.get("id") == card_id), None)
-        if card is None:
-            raise ValueError("Card not found.")
+    def update_card(
+        self,
+        card_id,
+        hero_id,
+        name_en,
+        name_ua,
+        type_,
+        type_ua,
+        value,
+        boost,
+        qty,
+        text_en,
+        text_ua,
+    ):
+        cursor.execute(
+            """
+        UPDATE cards
+        SET hero_id=%s,
+            name_en=%s,
+            name_ua=%s,
+            type=%s,
+            type_ua=%s,
+            value=%s,
+            boost=%s,
+            qty=%s,
+            text_en=%s,
+            text_ua=%s
+        WHERE id=%s
+        """,
+            (
+                hero_id,
+                name_en,
+                name_ua,
+                type_,
+                type_ua,
+                value,
+                boost,
+                qty,
+                text_en,
+                text_ua,
+                card_id,
+            ),
+        )
 
-        allowed = {
-            "self",
-            "hero_id",
-            "name_en",
-            "type_card",
-            "value",
-            "boost",
-            "qty",
-            "text_en",
-            "text_ua",
-            "name_ua",
-            "type_ua",
-        }
-
-        for key, value in kwargs.items():
-            if key not in allowed:
-                raise ValueError(f"Unknown field: {key}")
-            card[key] = value
-
-        self._save(self.cards)
+        db.commit()
 
     def get_card(self, card_id):
 
         if card_id <= 0:
             raise ValueError("Card not found.")
 
-        searched_card = [card for card in self.cards if card["id"] == card_id]
+        cursor.execute("SELECT * FROM cards WHERE cards.id = %s", (card_id))
 
-        if not searched_card:
-            raise ValueError("Card not found")
-
-        return searched_card
+        return cursor.fetchall()
 
     def search(self, keyword):
-        keyword = keyword.lower()
-
-        founded_card = next(
-            (
-                card
-                for card in self.cards
-                if keyword in card["name_ua"].lower()
-                or keyword in card["name_en"].lower()
-            ),
-            None,
+        cursor.execute(
+            "SELECT * FROM cards WHERE name_en LIKE %s OR name_ua LIKE %s ",
+            (f"%{keyword}%", f"%{keyword}%"),
         )
 
-        if not founded_card:
-            raise ValueError("Card not found")
-
-        return founded_card
+        return cursor.fetchall()
 
     def cards_by_type(self, type_):
-        cards_type = [
-            card
-            for card in self.cards
-            if card["type"].lower() == type_.lower()
-            or card["type_ua"].lower() == type_.lower()
-        ]
+        cursor.execute(
+            "SELECT * FROM cards WHERE type LIKE %s OR type_ua LIKE %s",
+            (f"%{type_}%", f"%{type_}%"),
+        )
 
-        if not cards_type:
-            raise ValueError("Cards not found")
-
-        return cards_type
+        return cursor.fetchall()
 
     def total_cards(self):
-        return len(self.cards)
+        cursor.execute("SELECT COUNT(*) AS total FROM cards")
+        return cursor.fetchone()["total"]
 
     def strongest_cards(self, limit=5):
-        return sorted(self.cards, key=lambda card: card["value"], reverse=True)[:limit]
+        cursor.execute(
+            "SELECT heroes.name_en, value FROM cards JOIN heroesON heroes.hero_id = cards.hero_idORDER BY cards.value DESC LIMIT %s",
+            (limit,),
+        )
 
-    def sort_cards_by_value(self, hero_id, desc=True):
-        hero_cards = self.load_by_hero(hero_id)
-        return sorted(hero_cards, key=lambda card: card["value"], reverse=desc)
+    def sort_cards_by_value(self, hero_id):
+        (
+            cursor.execute(
+                "SELECT heroes.name_en, cards.name_en, value FROM heroes JOIN cards  ON heroes.hero_id = cards.hero_id WHERE heroes.hero_id = %s",
+                (hero_id),
+            ),
+        )

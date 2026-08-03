@@ -11,7 +11,7 @@ db = mysql.connector.connect(
     database="unmatched",
 )
 
-cursor = db.cursor()
+cursor = db.cursor(dictionary=True)
 
 with open(HEROES_FILE, encoding="utf-8") as f:
     heroes = json.load(f)
@@ -76,5 +76,5 @@ for card in cards:
 
 db.commit()
 
-cursor.close()
-db.close()
+# cursor.close()
+# db.close()
