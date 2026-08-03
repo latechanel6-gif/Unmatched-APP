@@ -11,7 +11,7 @@ class CardsManager:
 
     def load_by_hero(self, hero_id):
         cursor.execute("SELECT * FROM cards WHERE cards.hero_id = %s", (hero_id,))
-        return cursor.fetchall
+        return cursor.fetchall()
 
     def add_card(
         self,
@@ -26,30 +26,29 @@ class CardsManager:
         name_ua="",
         type_ua="",
     ):
-        if hero_id is None or hero_id <= 0:
-            raise ValueError("Hero id can not be empty or negative(or zero).")
-        if name_en is None:
-            raise TypeError("Hero name can not be empty.")
-        if type_card is None:
-            raise TypeError("Hero type can not be empty.")
-        if value is None or value < 0:
-            raise ValueError("Hero value can not be empty or below zero.")
-        if boost is None or boost < 0:
-            raise ValueError("Hero boost can not be empty or below zero.")
-        if qty is None or qty <= 0:
-            raise ValueError("Hero qty can not be empty or below zero(or zero).")
-        if text_en is None:
-            raise TypeError("Hero text description can not be empty.")
+        if not hero_id or hero_id <= 0:
+            raise ValueError("Card id can not be empty or negative(or zero).")
+        if not name_en:
+            raise TypeError("Card name can not be empty.")
+        if not type_card:
+            raise TypeError("Card type can not be empty.")
+        if value is not None and value < 0:
+            raise ValueError("Card value can not be empty or below zero.")
+        if boost is not None and boost < 0:
+            raise ValueError("Card boost can not be empty or below zero.")
+        if not qty or qty <= 0:
+            raise ValueError("Card qty can not be empty or below zero(or zero).")
+        if not text_en:
+            raise TypeError("Card text description can not be empty.")
 
         cursor.execute(
             """
-            INSERT INTO cards(id, hero_id, name_en, name_ua,
+            INSERT INTO cards(hero_id, name_en, name_ua,
                                    type, type_ua, 
                                    value, boost,
                                     qty, text_en, text_ua)
-                    VALUES(%s, %s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                    VALUES(%s, %s,%s,%s,%s,%s,%s,%s,%s,%s)""",
             (
-                self,
                 hero_id,
                 name_en,
                 type_card,
@@ -69,7 +68,7 @@ class CardsManager:
         if card_id <= 0:
             raise ValueError("Card can not be zero or below")
 
-        cursor.execute("DELETE FROM cards WHERE cards.id = %s", (card_id))
+        cursor.execute("DELETE FROM cards WHERE cards.id = %s", (card_id,))
         if cursor.rowcount == 0:
             raise ValueError("No cards with such id")
 
@@ -126,7 +125,7 @@ class CardsManager:
         if card_id <= 0:
             raise ValueError("Card not found.")
 
-        cursor.execute("SELECT * FROM cards WHERE cards.id = %s", (card_id))
+        cursor.execute("SELECT * FROM cards WHERE cards.id = %s", (card_id,))
 
         return cursor.fetchall()
 
@@ -152,14 +151,17 @@ class CardsManager:
 
     def strongest_cards(self, limit=5):
         cursor.execute(
-            "SELECT heroes.name_en, value FROM cards JOIN heroesON heroes.hero_id = cards.hero_idORDER BY cards.value DESC LIMIT %s",
+            "SELECT heroes.name_en, value FROM cards JOIN heroes ON heroes.hero_id = cards.hero_id ORDER BY cards.value DESC LIMIT %s",
             (limit,),
         )
+        return cursor.fetchall()
 
     def sort_cards_by_value(self, hero_id):
         (
             cursor.execute(
                 "SELECT heroes.name_en, cards.name_en, value FROM heroes JOIN cards  ON heroes.hero_id = cards.hero_id WHERE heroes.hero_id = %s",
-                (hero_id),
+                (hero_id,),
             ),
         )
+
+        cursor.fetchall()

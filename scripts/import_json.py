@@ -19,15 +19,14 @@ with open(HEROES_FILE, encoding="utf-8") as f:
 for hero in heroes:
     cursor.execute(
         """
-    INSERT IGNORE INTO heroes(hero_id, name_en, name_ua,
+    INSERT IGNORE INTO heroes( name_en, name_ua,
                        hero_set, attack_type,
                        attack_type_ua, health,
                         movement, difficulty, role,
                         role_ua, special_name_en, special_name_ua,
                         special_text_en, special_text_ua, image)
-        VALUES(%s, %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, %s, %s, %s, %s)""",
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, %s, %s, %s, %s)""",
         (
-            hero["hero_id"],
             hero["name_en"],
             hero["name_ua"],
             hero["hero_set"],
@@ -54,13 +53,12 @@ with open(CARDS_FILE, encoding="utf-8") as f:
 for card in cards:
     cursor.execute(
         """
-    INSERT IGNORE INTO cards(id, hero_id, name_en, name_ua,
+    INSERT IGNORE INTO cards(hero_id, name_en, name_ua,
                        type, type_ua, 
                        value, boost,
                         qty, text_en, text_ua)
-        VALUES(%s, %s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
         (
-            card["id"],
             card["hero_id"],
             card["name_en"],
             card["name_ua"],
