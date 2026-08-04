@@ -4,5 +4,5 @@ from heroes.heroes_manager import HeroesManager
 cards = CardsManager()
 heroes = HeroesManager(cards)
 
-print(heroes.unique_heroes())
+heroes.delete_hero(22)
 # exporter.export_summary(REPORT_FILE)
