@@ -4,7 +4,4 @@ from sqlalchemy.orm import Session
 
 session = Session(engine)
 
-stmt = heroes.statistic(session)
-
-
-print(stmt)
+stmt = heroes.get_all_heroes_with_cards(session)

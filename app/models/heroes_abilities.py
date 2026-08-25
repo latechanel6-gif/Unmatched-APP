@@ -14,8 +14,8 @@ class Hero_Abilities(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     hero_id: Mapped[int] = mapped_column(ForeignKey("heroes.hero_id"))
-    name_en: Mapped[str] = mapped_column(String(30))
-    name_ua: Mapped[str] = mapped_column(String(30))
+    name_en: Mapped[str] = mapped_column(String(100))
+    name_ua: Mapped[str] = mapped_column(String(100))
     text_en: Mapped[str] = mapped_column(Text)
     text_ua: Mapped[str] = mapped_column(Text)
 

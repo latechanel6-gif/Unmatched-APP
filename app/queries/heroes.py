@@ -1,7 +1,7 @@
 from models.card import Card
 from models.hero import Hero
 from sqlalchemy import delete, func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 
 def get_all_heroes(session: Session):
@@ -108,3 +108,14 @@ def statistic(session: Session):
         .group_by(Hero.hero_id)
     )
     return session.execute(stmt).all()
+
+
+def get_all_heroes_with_cards(session: Session):
+
+    heroes = session.scalars(
+        select(Hero).options(selectinload(Hero.cards)).where(Hero.hero_id == 1)
+    ).all()
+    for hero in heroes:
+        print(hero.name_ua)
+        for card in hero.cards:
+            print(f"  - {card.name_ua} (value: {card.value}, qty: {card.qty})")

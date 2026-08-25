@@ -169,3 +169,9 @@ def sort_cards_by_value(session: Session, hero_id: int):
         .order_by(type_case, Card.value.desc())
     )
     return session.scalars(stmt).all()
+
+
+def test(session: Session):
+    cards = session.scalars(select(Card).where(Card.hero_id == 1)).all()
+
+    print(cards)

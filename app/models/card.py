@@ -14,10 +14,10 @@ class Card(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     hero_id: Mapped[int] = mapped_column(ForeignKey("heroes.hero_id"))
-    name_en: Mapped[str] = mapped_column(String(30))
-    name_ua: Mapped[str] = mapped_column(String(30))
-    type: Mapped[str] = mapped_column(String(20))
-    type_ua: Mapped[str] = mapped_column(String(20))
+    name_en: Mapped[str] = mapped_column(String(100))
+    name_ua: Mapped[str] = mapped_column(String(100))
+    type: Mapped[str] = mapped_column(String(100))
+    type_ua: Mapped[str] = mapped_column(String(100))
     value: Mapped[int]
     boost: Mapped[int]
     qty: Mapped[int]
