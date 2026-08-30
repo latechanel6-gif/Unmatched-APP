@@ -1,8 +1,6 @@
-from datetime import datetime
 from typing import TYPE_CHECKING
 
-import sqlalchemy as sa
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import CheckConstraint, ForeignKey, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -17,11 +15,13 @@ class Hero(Base):
     __tablename__ = "heroes"
 
     hero_id: Mapped[int] = mapped_column(primary_key=True)
-    name_en: Mapped[str] = mapped_column(String(100))
-    name_ua: Mapped[str] = mapped_column(String(100))
-    set_id: Mapped[int] = mapped_column(ForeignKey("sets.id"))
-    attack_type: Mapped[str] = mapped_column(String(100))
-    attack_type_ua: Mapped[str] = mapped_column(String(100))
+    name_en: Mapped[str | None] = mapped_column(Text)
+    name_ua: Mapped[str] = mapped_column(Text)
+    set_id: Mapped[int | None] = mapped_column(
+        ForeignKey("sets.id", ondelete="SET NULL")
+    )
+    attack_type: Mapped[str | None] = mapped_column(Text)
+    attack_type_ua: Mapped[str] = mapped_column(Text)
     health: Mapped[int]
     movement: Mapped[int]
     cards: Mapped[list["Card"]] = relationship(
@@ -32,11 +32,10 @@ class Hero(Base):
     )
     hero_set: Mapped["Sets"] = relationship(back_populates="heroes")
 
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=sa.func.now(),
-        nullable=False,
+    __table_args__ = (
+        CheckConstraint("health >= 0", name="check_positive_value"),
+        CheckConstraint("movement >= 0", name="check_positive_boost"),
     )
 
     def __repr__(self):
-        return f"Hero id: {self.hero_id}, name: {self.name_en}"
+        return f"Hero id: {self.hero_id}, name: {self.name_ua}"

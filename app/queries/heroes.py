@@ -11,10 +11,10 @@ def get_all_heroes(session: Session):
 
 def add_hero(
     session: Session,
-    name_en: str,
+    name_en: str | None,
     name_ua: str,
-    set_id: int,
-    attack_type: str,
+    set_id: int | None,
+    attack_type: str | None,
     attack_type_ua: str,
     health: int,
     movement: int,
@@ -43,7 +43,6 @@ def add_hero(
     )
 
     session.add(hero)
-    session.commit()
 
     return hero
 

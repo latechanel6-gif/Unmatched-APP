@@ -3,7 +3,7 @@ from sqlalchemy import case, delete, func, or_, select
 from sqlalchemy.orm import Session
 
 
-def load(session: Session):
+def get_all_cards(session: Session):
     stmt = select(Card)
     return session.scalars(stmt).all()
 
@@ -16,12 +16,12 @@ def load_by_hero(session: Session, hero_id):
 def add_card(
     session: Session,
     hero_id: int,
-    name_en: str,
-    type_card: str,
+    name_en: str | None,
+    type_card: str | None,
     value: int,
     boost: int,
     qty: int,
-    text_en: str,
+    text_en: str | None,
     text_ua: str = "",
     name_ua: str = "",
     type_ua: str = "",
@@ -55,7 +55,6 @@ def add_card(
     )
 
     session.add(card)
-    session.commit()
 
     return card
 

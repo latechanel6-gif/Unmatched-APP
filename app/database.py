@@ -17,6 +17,8 @@ if not raw_password or not db_name:
 
 db_password = quote_plus(raw_password)
 
-DATABASE_URL = f"mysql+pymysql://{db_user}:{db_password}@{db_host}:{db_port}/{db_name}"
+DATABASE_URL = (
+    f"postgresql+psycopg://{db_user}:{db_password}@{db_host}:{db_port}/{db_name}"
+)
 
 engine = create_engine(DATABASE_URL)

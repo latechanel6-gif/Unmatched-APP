@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import String
+from sqlalchemy import Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -13,10 +13,10 @@ class Sets(Base):
     __tablename__ = "sets"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name_en: Mapped[str] = mapped_column(String(100))
-    name_ua: Mapped[str] = mapped_column(String(100))
+    name_en: Mapped[str | None] = mapped_column(Text)
+    name_ua: Mapped[str] = mapped_column(Text)
 
     heroes: Mapped[list["Hero"]] = relationship(back_populates="hero_set")
 
     def __repr__(self):
-        return f"Id: {self.id}, name: {self.name_en}"
+        return f"Id: {self.id}, name: {self.name_ua}"
