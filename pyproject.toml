@@ -8,12 +8,13 @@ dependencies = [
     "alembic>=1.20.0",
     "asyncpg>=0.31.0",
     "fastapi[standard]>=0.141.1",
+    "pydantic-settings>=2.15.0",
     "sqlalchemy>=2.0.52",
 ]
 
-[project.scripts]
-unmatched-app = "unmatched_app:main"
 
-[build-system]
-requires = ["uv_build>=0.12.13,<0.13.0"]
-build-backend = "uv_build"
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.uv]
+package = false

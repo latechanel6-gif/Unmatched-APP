@@ -1,120 +1,62 @@
-from models.card import Card
-from models.hero import Hero
-from sqlalchemy import delete, func, select
-from sqlalchemy.orm import Session, selectinload
+from collections.abc import Sequence
+
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from app.models.card import Card
+from app.models.hero import Hero
 
 
-def get_all_heroes(session: Session):
-    stmt = select(Hero)
-    return session.scalars(stmt).all()
+class HeroRepository:
+    def __init__(self, session: AsyncSession):
+        self.session = session
 
+    async def get_all_heroes(self) -> Sequence[Hero]:
+        stmt = select(Hero)
+        result = await self.session.scalars(stmt)
+        return result.all()
 
-def add_hero(
-    session: Session,
-    name_en: str | None,
-    name_ua: str,
-    set_id: int | None,
-    attack_type: str | None,
-    attack_type_ua: str,
-    health: int,
-    movement: int,
-) -> Hero:
-    if not name_en:
-        raise TypeError("Hero name_en can not be empty.")
-    if not name_ua:
-        raise TypeError("Hero name_ua can not be empty.")
-    if not set_id or set_id <= 0:
-        raise ValueError("Hero set_id can not be empty or negative/zero.")
-    if not attack_type:
-        raise TypeError("Hero attack_type can not be empty.")
-    if not health or health <= 0:
-        raise ValueError("Hero health can not be empty, zero or negative.")
-    if not movement or movement <= 0:
-        raise ValueError("Hero movement can not be empty, zero or negative.")
+    async def add_hero(self, hero_data: dict) -> Hero:
 
-    hero = Hero(
-        name_en=name_en,
-        name_ua=name_ua,
-        set_id=set_id,
-        attack_type=attack_type,
-        attack_type_ua=attack_type_ua,
-        health=health,
-        movement=movement,
-    )
+        hero = Hero(**hero_data)
+        self.session.add(hero)
+        await self.session.commit()
+        await self.session.refresh(hero)
+        return hero
 
-    session.add(hero)
+    async def delete_hero(self, hero_id: int) -> None:
 
-    return hero
+        hero = await self.session.get(Hero, hero_id)
+        if not hero:
+            raise ValueError("No hero with such id")
+        await self.session.delete(hero)
+        await self.session.commit()
 
+    async def update_hero(self, hero_id: int, hero_data: dict) -> Hero:
+        hero = await self.session.get(Hero, hero_id)
 
-def delete_hero(session: Session, hero_id):
-    if hero_id <= 0:
-        raise ValueError("Hero can not be zero or below")
+        if not hero:
+            raise ValueError("No hero with such id")
+        for key, value in hero_data.items():
+            setattr(hero, key, value)
 
-    stmt = delete(Hero).where(Hero.hero_id == hero_id)
-    result = session.execute(stmt)
-    if result.rowcount == 0:  # type: ignore[attr-defined]
-        raise ValueError("No hero with such id.")
-    session.commit()
+        await self.session.commit()
+        await self.session.refresh(hero)
+        return hero
 
+    async def statistic(self) -> Sequence[tuple[Hero, int]]:
+        stmt = (
+            select(Hero, func.sum(Card.qty).label("Quantity"))
+            .join(Card)
+            .group_by(Hero.hero_id)
+        )
+        result = await self.session.execute(stmt)
+        return result.all()
 
-def update_heroes(
-    session: Session,
-    hero_id: int,
-    name_en: str,
-    name_ua: str,
-    set_id: int,
-    attack_type: str,
-    attack_type_ua: str,
-    health: int,
-    movement: int,
-) -> Hero:
-    if hero_id <= 0:
-        raise ValueError("Hero id can not be zero or below.")
-    if not name_en:
-        raise TypeError("Hero name_en can not be empty.")
-    if not name_ua:
-        raise TypeError("Hero name_ua can not be empty.")
-    if not set_id or set_id <= 0:
-        raise ValueError("Hero set_id can not be empty or negative/zero.")
-    if not attack_type:
-        raise TypeError("Hero attack_type can not be empty.")
-    if not health or health <= 0:
-        raise ValueError("Hero health can not be empty, zero or negative.")
-    if not movement or movement <= 0:
-        raise ValueError("Hero movement can not be empty, zero or negative.")
+    async def get_all_heroes_with_cards(self) -> Sequence[Hero]:
 
-    hero = session.get(Hero, hero_id)
-    if hero is None:
-        raise ValueError("No hero with such id.")
-
-    hero.name_en = name_en
-    hero.name_ua = name_ua
-    hero.set_id = set_id
-    hero.attack_type = attack_type
-    hero.attack_type_ua = attack_type_ua
-    hero.health = health
-    hero.movement = movement
-
-    session.commit()
-    return hero
-
-
-def statistic(session: Session):
-    stmt = (
-        select(Hero, func.sum(Card.qty).label("Quantity"))
-        .join(Card)
-        .group_by(Hero.hero_id)
-    )
-    return session.execute(stmt).all()
-
-
-def get_all_heroes_with_cards(session: Session):
-
-    heroes = session.scalars(
-        select(Hero).options(selectinload(Hero.cards)).where(Hero.hero_id == 1)
-    ).all()
-    for hero in heroes:
-        print(hero.name_ua)
-        for card in hero.cards:
-            print(f"  - {card.name_ua} (value: {card.value}, qty: {card.qty})")
+        heroes = await self.session.scalars(
+            select(Hero).options(selectinload(Hero.cards))
+        )
+        return heroes.all()

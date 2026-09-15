@@ -7,7 +7,7 @@ from .base import Base
 
 if TYPE_CHECKING:
     from .card import Card
-    from .heroes_abilities import Hero_Abilities
+    from .heroes_abilities import HeroAbilities
     from .sets import Sets
 
 
@@ -27,10 +27,10 @@ class Hero(Base):
     cards: Mapped[list[Card]] = relationship(
         back_populates="hero", cascade="all, delete-orphan"
     )
-    ability: Mapped[Hero_Abilities] = relationship(
+    ability: Mapped[HeroAbilities] = relationship(
         back_populates="hero", cascade="all, delete-orphan"
     )
-    hero_set: Mapped[Sets] = relationship(back_populates="heroes")
+    hero_set: Mapped[Sets | None] = relationship(back_populates="heroes")
 
     __table_args__ = (
         CheckConstraint("health >= 0", name="check_positive_value"),
@@ -39,4 +39,3 @@ class Hero(Base):
 
     def __repr__(self):
         return f"Hero id: {self.hero_id}, name: {self.name_ua}"
-

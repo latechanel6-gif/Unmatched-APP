@@ -1,0 +1,152 @@
+[
+  {
+    "hero_id": 1,
+    "name_en": "King Arthur",
+    "name_ua": "Король Артур",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 18,
+    "movement": 2
+  },
+  {
+    "hero_id": 2,
+    "name_en": "Sinbad",
+    "name_ua": "Синдбад",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 15,
+    "movement": 2
+  },
+  {
+    "hero_id": 3,
+    "name_en": "Medusa",
+    "name_ua": "Медуза",
+    "set_id": null,
+    "attack_type": "ranged",
+    "attack_type_ua": "Дальній бій",
+    "health": 16,
+    "movement": 3
+  },
+  {
+    "hero_id": 4,
+    "name_en": "Alice",
+    "name_ua": "Аліса",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 13,
+    "movement": 2
+  },
+  {
+    "hero_id": 5,
+    "name_en": "Achilles",
+    "name_ua": "Ахіллес",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 18,
+    "movement": 2
+  },
+  {
+    "hero_id": 6,
+    "name_en": "Sun Wukong",
+    "name_ua": "Сунь Укун",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 17,
+    "movement": 2
+  },
+  {
+    "hero_id": 7,
+    "name_en": "Bloody Mary",
+    "name_ua": "Кривава Мері",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 16,
+    "movement": 3
+  },
+  {
+    "hero_id": 8,
+    "name_en": "Sherlock Holmes",
+    "name_ua": "Шерлок Холмс",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 16,
+    "movement": 2
+  },
+  {
+    "hero_id": 9,
+    "name_en": "Invisible Man",
+    "name_ua": "Людина-невидимка",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 15,
+    "movement": 2
+  },
+  {
+    "hero_id": 10,
+    "name_en": "Dracula",
+    "name_ua": "Дракула",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 13,
+    "movement": 2
+  },
+  {
+    "hero_id": 11,
+    "name_en": "Robin Hood",
+    "name_ua": "Робін Гуд",
+    "set_id": null,
+    "attack_type": "ranged",
+    "attack_type_ua": "Дальній бій",
+    "health": 13,
+    "movement": 2
+  },
+  {
+    "hero_id": 12,
+    "name_en": "Bigfoot",
+    "name_ua": "Бігфут",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 16,
+    "movement": 3
+  },
+  {
+    "hero_id": 13,
+    "name_en": "Little Red Riding Hood",
+    "name_ua": "Червона Шапочка",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 14,
+    "movement": 2
+  },
+  {
+    "hero_id": 14,
+    "name_en": "Beowulf",
+    "name_ua": "Беовульф",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 17,
+    "movement": 2
+  },
+  {
+    "hero_id": 15,
+    "name_en": "Bruce Lee",
+    "name_ua": "Брюс Лі",
+    "set_id": null,
+    "attack_type": "melee",
+    "attack_type_ua": "Ближній бій",
+    "health": 14,
+    "movement": 3
+  }
+]

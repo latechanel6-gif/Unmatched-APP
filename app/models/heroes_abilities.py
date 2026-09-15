@@ -9,12 +9,13 @@ if TYPE_CHECKING:
     from .hero import Hero
 
 
-class Hero_Abilities(Base):
+class HeroAbilities(Base):
     __tablename__ = "hero_abilities"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     hero_id: Mapped[int] = mapped_column(
-        ForeignKey("heroes.hero_id", ondelete="CASCADE")
+        ForeignKey("heroes.hero_id", ondelete="CASCADE"),
+        unique=True,
     )
     name_en: Mapped[str | None] = mapped_column(Text)
     name_ua: Mapped[str] = mapped_column(Text)
