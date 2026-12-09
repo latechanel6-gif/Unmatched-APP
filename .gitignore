@@ -6,3 +6,4 @@ venv/
 .idea/
 .vscode/
 .commands/
+passwords_my_sql.txt

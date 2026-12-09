@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from .ability_response import AbilityResponse
 from .card_response import CardResponse
@@ -6,13 +6,13 @@ from .sets_response import SetsResponse
 
 
 class HeroBase(BaseModel):
-    name_en: str | None = None
-    name_ua: str
-    set_id: int | None = None
-    attack_type: str | None = None
-    attack_type_ua: str
-    health: int
-    movement: int
+    name_en: str | None = Field(default="Donatello & Metalhead")
+    name_ua: str = Field(default="Донателло та Металоголовий")
+    set_id: int | None = Field(default=None, gt=0, le=1000, examples=[None])
+    attack_type: str | None = Field(default="Melee")
+    attack_type_ua: str = Field(default="Ближній бій")
+    health: int = Field(default=14, ge=0, le=100)
+    movement: int = Field(default=2, ge=0, le=100)
 
 
 class HeroResponse(HeroBase):
