@@ -7,3 +7,4 @@ venv/
 .vscode/
 .commands/
 passwords_my_sql.txt
+.VSCodeCounter/
