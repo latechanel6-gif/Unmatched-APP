@@ -25,3 +25,10 @@ class HeroDetailResponse(HeroResponse):
     ability: AbilityResponse | None = None
     hero_set: SetsResponse | None = None
     cards: list[CardResponse] = []
+
+
+class HeroStatisticResponse(BaseModel):
+    name_ua: str
+    quantity: int
+
+    model_config = ConfigDict(from_attributes=True)

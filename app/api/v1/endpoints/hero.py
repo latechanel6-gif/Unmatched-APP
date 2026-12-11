@@ -5,7 +5,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ....core.database import get_db
 from ....repositories.heroes import HeroRepository
-from ....schemas.hero_response import HeroBase, HeroDetailResponse, HeroResponse
+from ....schemas.hero_response import (
+    HeroBase,
+    HeroDetailResponse,
+    HeroResponse,
+    HeroStatisticResponse,
+)
 from ...exceptions import HeroAlreadyExistsError, exception_not_found
 from ..endpoints.class_enum import HeroSort, SortByAttack, SortOrder
 
@@ -27,10 +32,22 @@ async def get_all_heroes(
     sort_order: SortOrder,
     sort_by_attack: Annotated[SortByAttack | None, Query()] = None,
     sort: Annotated[HeroSort | None, Query()] = None,
-    language: str = "uk",
+    language: str = "ua",
 ):
 
     return await repository.get_all_heroes(sort, language, sort_order, sort_by_attack)
+
+
+@router.get(
+    "/{hero_id}", response_model=HeroDetailResponse, status_code=status.HTTP_200_OK
+)
+async def get_hero_by_id(
+    repository: Annotated[HeroRepository, Depends(get_hero_repository)], hero_id: int
+):
+    hero = await repository.get_hero_by_id(hero_id)
+    if hero is None:
+        raise exception_not_found(hero_id)
+    return hero
 
 
 @router.post("/", response_model=HeroResponse, status_code=status.HTTP_201_CREATED)
@@ -69,12 +86,11 @@ async def update_hero(
 
 
 @router.get(
-    "/{hero_id}", response_model=HeroDetailResponse, status_code=status.HTTP_200_OK
+    "/statistic/",
+    response_model=list[HeroStatisticResponse],
+    status_code=status.HTTP_200_OK,
 )
-async def get_hero_by_id(
-    repository: Annotated[HeroRepository, Depends(get_hero_repository)], hero_id: int
+async def statistic(
+    repository: Annotated[HeroRepository, Depends(get_hero_repository)],
 ):
-    hero = await repository.get_hero_by_id(hero_id)
-    if hero is None:
-        raise exception_not_found(hero_id)
-    return hero
+    return await repository.statistic()

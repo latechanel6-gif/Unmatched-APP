@@ -94,27 +94,16 @@ class HeroRepository:
         await self.session.refresh(hero)
         return hero
 
-    async def sort_heroes_by_name(
-        self, sort: str | None, language: str
-    ) -> Sequence[Hero]:
-        if sort == HeroSort.NAME:
-            if language == "uk":
-                stmt = select(Hero).order_by(Hero.name_ua)
-            elif language == "en":
-                stmt = select(Hero).order_by(Hero.name_en)
-
-        result = await self.session.scalars(stmt)
-        return result.all()
-
-    async def statistic(self) -> Sequence[tuple[Hero, int]]:
+    async def statistic(self) -> Sequence[tuple[str, int]]:
         stmt = (
-            select(Hero.name_ua, func.sum(Card.qty).label("Quantity"))
+            select(Hero.name_ua, func.sum(Card.qty).label("quantity"))
             .join(Card)
             .group_by(Hero.hero_id)
         )
         result = await self.session.execute(stmt)
         return result.all()
 
+    # test function
     async def get_all_heroes_with_cards(self) -> Sequence[Hero]:
 
         heroes = await self.session.scalars(
